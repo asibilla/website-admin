@@ -83,11 +83,13 @@ export const getArticle = async (
 export const writeArticle = async ({
   articleType,
   data,
+  date = new Date().toISOString(),
   id,
   method,
 }: {
   articleType: string;
   data: WriteArticleContent;
+  date?: string;
   id: string;
   method: 'DELETE' | 'PUT' | 'PATCH';
 }): Promise<NormalizedApiResponse> => {
@@ -104,7 +106,7 @@ export const writeArticle = async ({
           subtitle: data.subtitle,
           title: data.title,
         },
-        date: new Date().toISOString(),
+        date,
         displayTitle: data.title,
       }),
     });

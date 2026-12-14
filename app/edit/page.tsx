@@ -22,6 +22,7 @@ const Edit: FC = () => {
   const articleType = searchParams.get('articleType');
   const isNew = articleId === 'new';
   const [isLoading, setIsLoading] = useState(!!articleId && !isNew);
+  const [originalDate, setOriginalDate] = useState<string | undefined>();
   const [defaultValues, setDefaultValues] = useState<GetArticleContent>({
     body: '',
     imageUrl: '',
@@ -46,6 +47,8 @@ const Edit: FC = () => {
             subtitle: article.subtitle,
             title: article.title,
           });
+
+          setOriginalDate(article.date ?? new Date().toISOString());
         }
         setIsLoading(false);
       };
@@ -61,6 +64,7 @@ const Edit: FC = () => {
     const { error: responseError } = await writeArticle({
       articleType: articleType ?? '',
       data,
+      date: originalDate,
       id: id ?? '',
       method,
     });
